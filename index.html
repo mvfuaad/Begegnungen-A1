@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карточки: Kapitel 3</title>
+<meta name="claude:search" content="Учебные карточки по главе 3 словаря Begegnungen A1+. На лицевой стороне слово по-русски, на обороте по-немецки с артиклем.">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#eef1f4;--card:#fff;--ink:#17222e;--mute:#5d6b79;--back:#173f5f;--on:#fff;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10161d;--card:#1c2630;--ink:#eef2f6;--mute:#9aa9b8;--back:#2a628f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10161d;--card:#1c2630;--ink:#eef2f6;--mute:#9aa9b8;--back:#2a628f}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:20px 16px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0;color:var(--mute)}
+.s{perspective:1000px;margin:14px 0}
+#c{display:grid;width:100%;height:300px;padding:0;border:0;background:none;color:inherit;font:inherit;transform-style:preserve-3d;transition:transform .5s}
+#c.b{transform:rotateY(180deg)}
+#c span{grid-area:1/1;display:flex;align-items:center;justify-content:center;padding:20px;border-radius:20px;background:var(--card);box-shadow:0 6px 18px #0003;font-weight:600;font-size:30px;text-align:center;overflow-wrap:anywhere;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#c #bk{background:var(--back);color:var(--on);transform:rotateY(180deg)}
+.r{display:flex;gap:8px;margin-bottom:8px}
+button{flex:1;min-width:0;padding:13px 6px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+button.ok{background:#1d7a46;color:#fff}button.no{background:#b3362f;color:#fff}
+#m{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:10px 0}
+#m button{padding:10px 0}#m .cur{outline:3px solid var(--ink)}
+summary{padding:12px 0}li{margin:6px 0}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#c{transition:none}}
+</style></head><body><main>
+<h1>Kapitel 3</h1><p id="n"></p>
+<div id="study"><div class="s"><button id="c"><span id="fr" lang="ru"></span><span id="bk" lang="de"></span></button></div>
+<div class="r"><button class="no" id="no">✗ Не знаю</button><button class="ok" id="ok">✓ Знаю</button></div>
+<div class="r"><button id="p">Назад</button><button id="x">Дальше</button><button id="end">Итоги</button></div>
+<details><summary>Выбрать номер карточки</summary><div id="m"></div></details></div>
+<div id="res" hidden><p id="sum"></p><div class="r"><button id="fix">Исправить ошибки</button><button id="back">К карточкам</button></div>
+<div class="r"><button id="new">Начать заново</button></div>
+<h2>Неверно</h2><ul id="lw"></ul><h2>Верно</h2><ul id="lr"></ul></div>
+</main><script>
+const D=`по дороге|unterwegs;бронировать|reservieren;регистрироваться|sich anmelden;называть|benennen;ориентироваться|sich orientieren;спрашивать, узнавать|erfragen;часы работы|die Öffnungszeit;вход|der Eintritt;цена|der Preis;плата за вход|der Eintrittspreis;план города|der Stadtplan;достопримечательность|die Sehenswürdigkeit;указание времени|die Zeitangabe;время (по часам)|die Uhrzeit;время суток|die Tageszeit
+отель|das Hotel;в отеле|im Hotel;регистрационная стойка|die Rezeption;свободно|frei;не свободно|nicht frei;занятый|besetzt;не занят|nicht besetzt;комната|das Zimmer;комната на одного человека|das Einzelzimmer;комната на двоих|das Doppelzimmer;комната на троих|das Dreibettzimmer;длинный|lang;долго|lange;как долго|wie lange;оставаться|bleiben;минуточку|Moment mal;иметь счастье, везти|Glück haben;иметь несчастье, не везти|Pech haben;ночь|die Nacht;специально|extra;интернет|das Internet;присоединение|der Anschluss;интернет-соединение|der Internetanschluss;телевизор|der Fernseher;мини-бар|die Minibar;естественно|natürlich;специальность, фирменное блюдо|die Spezialität;нуждаться|brauchen;адрес|die Adresse;почта|die Post
+почтовый индекс|die Postleitzahl;платить|zahlen;платить кредитной картой|mit Kreditkarte zahlen;платить наличными|bar zahlen;ключ|der Schlüssel;ключ от комнаты|der Zimmerschlüssel;пребывание|der Aufenthalt;приветствие|die Begrüßung;приветствовать|begrüßen (+ Akk.);прощание|die Verabschiedung;прощаться|sich verabschieden (von + Dat.)
+гость|der Gast;администратор на стойке|der Rezeptionist / die Rezeptionistin;ванная|das Bad
+чашка|die Tasse;газета|die Zeitung
+искать|suchen (+ Akk. / nach + Dat.);завтрак|das Frühstück;обед|das Mittagessen;ужин|das Abendessen;вокзал|der Bahnhof;главный вокзал|der Hauptbahnhof;будильник|der Wecker;балкон|der Balkon;город|die Stadt;центр|das Zentrum;центр города|das Stadtzentrum;мало|wenig;много|viel;быть удалённым|entfernt sein;волосы|das Haar;сушить|trocknen;сушилка|der Trockner;фен|der Haartrockner;спутниковый телевизор|der Satellitenfernseher;брюки|die Hose;гладильный пресс|der Bügler;утюг-пресс для брюк|der Hosenbügler;комнатный сейф|der Zimmersafe;стоянка|der Parkplatz;количество комнат|die Zimmeranzahl;одноместный номер|das Einzelzimmer;двухместный номер|das Doppelzimmer;трёхместный номер|das Dreibettzimmer;приезд|die Anreise;отъезд|die Abreise;звезда|der Stern;цена|der Preis;за комнату|pro Zimmer;комнатное оборудование|die Zimmerausstattung;ванная|das Bad;туалет|das WC;ванная с туалетом|das Bad mit WC;бассейн|das Schwimmbad;фитнес-центр|das Fitnesscenter
+между|zwischen;с|mit;без|ohne;кроме того|außerdem;ещё|noch;имеется|es gibt
+спрашивать|fragen;вопрос|die Frage;задать вопрос|eine Frage stellen;отвечать|antworten (+ Dat. / auf + Akk.);ответ|die Antwort;после этого|danach;решение|die Lösung;подземный гараж|die Tiefgarage;кое-что|etwas;немного|ein wenig;немного, чуть-чуть|ein bisschen
+формуляр|das Formular;заполнить|ausfüllen;подписываться|unterschreiben;дополнять|ergänzen;регистрация|die Anmeldung;формуляр, бланк|das Formular;бланк для регистрации|das Anmeldeformular;указание, данные|die Angabe;день прибытия|der Anreisetag;день отъезда|der Abreisetag;фамилия|der Name;имя|der Vorname;место рождения|der Geburtsort;день рождения|der Geburtstag;дата рождения|das Geburtsdatum;гражданство|die Staatsangehörigkeit;страна|das Land;почтовый индекс|die Postleitzahl;место жительства|der Wohnort;адрес (Anschrift)|die Anschrift;адрес (Adresse)|die Adresse;улица|die Straße;номер дома|die Hausnummer;электронная почта|die E-Mail;дата|das Datum;подпись|die Unterschrift
+подходящий|passend;громко|laut;тихо|leise;включительно|inklusive
+присоединять, сопоставлять|zuordnen;использовать|benutzen;при этом|dabei
+повторять|wiederholen;повторение|die Wiederholung;определённый|bestimmt;неопределённый|unbestimmt
+непременно|unbedingt;находить, считать|finden;важно|wichtig;неважно|unwichtig
+не идёт, не работает|geht nicht;испорчено|ist kaputt;не функционирует|funktioniert nicht;полотенце|das Handtuch;туалетная бумага|das Toilettenpapier;всё же|doch;Этого же не может быть!|Das kann doch nicht sein!;сам, даже|selbst;сразу|sofort;порядок|die Ordnung;сразу привести в порядок|sofort in Ordnung bringen;быть раздражённым|irritiert sein;быть взволнованным|aufgeregt sein;много|viel;больше|mehr;больше всего|am meisten;проблема|das Problem
+слишком громко|zu laut;слишком темно|zu dunkel;слишком дорого|zu teuer;слишком большой|zu groß;слишком маленький|zu klein
+слишком жёстко|zu hart;кресло|der Sessel;стабильно|stabil;нестабильно|nicht stabil;душ|die Dusche;принимать душ|duschen;телевизор|der Fernseher;смотреть телевизор|fernsehen;автостоянка|der Parkplatz;парковать|parken
+специализированный ресторан|das Spezialitätenrestaurant
+переночевать|übernachten;известный, знаменитый|berühmt;картина|das Bild;любоваться|bewundern
+желать|wünschen;счастье, удача|das Glück;неудача, невезение|das Pech
+достопримечательность|die Sehenswürdigkeit;предпринимать|unternehmen;возможно|vielleicht;посещать|besuchen;идти гулять|spazieren gehen;прогулка|der Spaziergang;следующий|folgende;парус|das Segel;корабль|das Schiff;парусник|das Segelschiff;ветер|der Wind;мельница|die Mühle;ветряная мельница|die Windmühle;пространство, помещение|der Raum;зонд|die Sonde;космический зонд|die Raumsonde;естественно|natürlich;научный|wissenschaftlich;естественно-научный|naturwissenschaftlich;показывать|zeigen;изобретение|die Erfindung;выставка|die Ausstellung;площадь, плоскость|die Fläche;выставочная площадь|die Ausstellungsfläche;музей|das Museum;остров|die Insel;остров музеев|die Museumsinsel;предлагать (bieten)|bieten;предлагать (anbieten)|anbieten;возможности досуга|die Freizeitmöglichkeit;занятие в свободное время|die Freizeitaktivität;пиво|das Bier;сад|der Garten;сад с пивной|der Biergarten;часы работы|die Öffnungszeit;всегда открыто|immer geöffnet;плата за вход|der Eintrittspreis;вход свободный|Eintritt frei
+пинакотека, галерея|die Pinakothek;значительный|bedeutend;значение|die Bedeutung;искусство|die Kunst;произведение|das Werk;художественное произведение|das Kunstwerk;год|das Jahr;сотня|das Hundert;столетие|das Jahrhundert;всё о картофеле|alles rund um die Kartoffel
+время|die Zeit;указание|die Angabe;указание времени|die Zeitangabe;открыто|geöffnet;закрыто|geschlossen;понедельник|der Montag;по понедельникам|montags;вторник|der Dienstag;по вторникам|dienstags;среда|der Mittwoch;по средам|mittwochs;четверг|der Donnerstag;по четвергам|donnerstags;пятница|der Freitag;по пятницам|freitags;суббота|der Samstag;по субботам|samstags;воскресенье|der Sonntag;по воскресеньям|sonntags
+решать|entscheiden;решение (выбор)|die Entscheidung
+справка|die Auskunft;информация|die Information;сообщение|die Mitteilung;уведомление|die Benachrichtigung
+от Петера|von Peter;Кларе|an Klara;играть|spielen;пианино|das Klavier;играть на пианино|Klavier spielen;секунда|die Sekunde;минута|die Minute;час|die Stunde;день|der Tag;неделя|die Woche;месяц|der Monat;год|das Jahr
+верить|glauben;занимать 1-е место|auf Platz 1 liegen;посетитель|der Besucher;посещать|besuchen
+интересовать|interessieren;интересоваться|sich interessieren;раз|das Mal;-ка (частица)|mal;однажды|einmal;многократно|vielmals
+лежать, находиться|liegen;Где находится Берлин?|Wo liegt Berlin?;север|der Norden;северо-запад|der Nordwesten;северо-восток|der Nordosten;запад|der Westen;юго-запад|der Südwesten;восток|der Osten;юго-восток|der Südosten
+страна|das Land;столица|die Hauptstadt;столица федеральной земли|die Landeshauptstadt;университет|die Universität;коллекция|die Sammlung;охватывать|umfassen;художник|der Maler;архитектура|die Architektur;трактир|das Wirtshaus;Хофбройхаус (в Мюнхене)|das Hofbräuhaus;в целом|insgesamt;ежедневно|täglich;производитель|der Hersteller;грузовик|der LKW (Lastkraftwagen);легковой автомобиль|der PKW (Personenkraftwagen)
+отсутствовать|fehlen;недостающая информация|die fehlende Information;ошибка|der Fehler
+родина|die Heimat;родной город|die Heimatstadt;находить|finden;смотреть, видеть|sehen;посещать|besuchen;любоваться|bewundern;житель (страны, города)|der Einwohner;обитатель, жилец|der Bewohner
+дополнять|ergänzen;окончание|die Endung;если необходимо|wenn nötig
+временной|temporal;предлог|die Präposition;временной предлог|die temporale Präposition;местный (локальный)|lokal;локальный предлог|die lokale Präposition;закрывать|schließen;открывать|öffnen
+быть удалённым|entfernt sein
+ретроспективный взгляд, обзор|der Rückblick;глагол|das Verb;хотел бы|möchten;любоваться|bewundern;предлагать|bieten;оставаться|bleiben;нуждаться|brauchen;приносить|bringen;принимать душ|duschen;смотреть телевизор|fernsehen;находить|finden;лежать|liegen;брать|nehmen;открывать|öffnen;парковать|parken;спать|schlafen;закрывать|schließen;посылать|senden;идти гулять|spazieren gehen;переночевать|übernachten;предпринимать|unternehmen;проверять|überprüfen;желать|wünschen;платить|zahlen;показывать|zeigen`.split(/[;\n]/).map(s=>s.split('|'));
+const $=id=>document.getElementById(id);
+let M={},i=0,Q=D.map((_,k)=>k),t;
+try{M=JSON.parse(localStorage.k3m)||{};i=Math.min(+localStorage.k3||0,D.length-1)}catch(e){}
+const save=()=>{try{localStorage.k3m=JSON.stringify(M);localStorage.k3=i}catch(e){}};
+const cls=k=>M[k]===1?'ok':M[k]===0?'no':'';
+D.forEach((_,k)=>{const e=document.createElement('button');e.textContent=k+1;e.onclick=()=>{Q=D.map((_,n)=>n);go(k);scrollTo(0,0)};$('m').append(e)});
+function show(){const c=$('c');c.style.transition='none';c.className='';c.offsetWidth;c.style.transition='';
+$('fr').textContent=D[i][0];$('bk').textContent=D[i][1];side();
+const v=Object.values(M),r=v.filter(x=>x===1).length;
+$('n').textContent='Карточка '+(i+1)+' из '+D.length+'. Верно: '+r+', неверно: '+(v.length-r)+(Q.length<D.length?'. Повтор ошибок':'');
+[...$('m').children].forEach((e,k)=>e.className=cls(k)+(k===i?' cur':''));save()}
+function side(){const b=$('c').classList.contains('b');$('fr').setAttribute('aria-hidden',b);$('bk').setAttribute('aria-hidden',!b)}
+const go=k=>{clearTimeout(t);i=k;$('res').hidden=true;$('study').hidden=false;show()};
+const step=d=>go(Q[(Q.indexOf(i)+d+Q.length)%Q.length]);
+function mark(v){clearTimeout(t);M[i]=v;const last=Q.indexOf(i)===Q.length-1;show();t=setTimeout(()=>last?results():step(1),250)}
+function results(){clearTimeout(t);$('study').hidden=true;$('res').hidden=false;
+for(const [id,v] of [['lw',0],['lr',1]]){$(id).replaceChildren(...D.map((d,k)=>{if(M[k]!==v)return'';const li=document.createElement('li');li.textContent=(k+1)+'. '+d[0]+': '+d[1];return li}))}
+const n=Object.keys(M).length,r=Object.values(M).filter(x=>x===1).length;
+$('sum').textContent='Верно: '+r+'. Неверно: '+(n-r)+'. Без ответа: '+(D.length-n)+'.';$('n').textContent='Итоги';$('fix').disabled=n===r;scrollTo(0,0)}
+$('c').onclick=()=>{$('c').classList.toggle('b');side()};
+$('ok').onclick=()=>mark(1);$('no').onclick=()=>mark(0);
+$('p').onclick=()=>step(-1);$('x').onclick=()=>step(1);$('end').onclick=results;
+$('fix').onclick=()=>{Q=D.map((_,k)=>k).filter(k=>M[k]===0);if(Q.length)go(Q[0])};
+$('back').onclick=()=>{Q=D.map((_,k)=>k);go(i)};
+let armed=0;$('new').onclick=()=>{if(!armed){armed=1;$('new').textContent='Нажмите ещё раз, чтобы стереть ответы';return}armed=0;$('new').textContent='Начать заново';M={};Q=D.map((_,k)=>k);go(0)};
+show();
+</script></body></html>
